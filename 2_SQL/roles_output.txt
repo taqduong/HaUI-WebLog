@@ -1,0 +1,100 @@
+===== U_WEBAPP (role R_WEBLOG_APP): chi duoc goi sp_log_access =====
+-- (1) Doc truc tiep bang nhat ky -> bi tu choi
+SELECT COUNT(*) FROM access_logs
+                     *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+-- (2) Doc bang nguoi dung -> bi tu choi
+SELECT username FROM app_users
+                     *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+-- (3) Ghi log qua procedure -> thanh cong
+Da ghi log_id=4038, blocked=0
+
+PL/SQL procedure successfully completed.
+
+-- (4) Kiem tra IP bi chan -> thanh cong
+
+BLOCKED_103 BLOCKED_10
+----------- ----------
+	  1	     0
+
+
+===== U_AUDITOR (role R_WEBLOG_AUDITOR): chi doc view tong hop =====
+-- (5) Xem dashboard -> thanh cong
+
+APP_CODE   REQUESTS_7D OPEN_EVENTS RISK_SCORE_7D
+---------- ----------- ----------- -------------
+PORTAL		   701		23	     160
+LMS		   179		15	     100
+LIBRARY 	   139		 5	      47
+OLDWEB		     0		 0	       0
+
+-- (6) Doc bang goc -> bi tu choi
+SELECT * FROM access_logs WHERE ROWNUM <= 1
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+-- (7) Chan IP -> bi tu choi (khong co EXECUTE)
+BEGIN sp_block_ip('1.1.1.1', 'test', 10); END;
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7:
+PLS-00201: identifier 'SP_BLOCK_IP' must be declared
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+
+
+
+===== U_SECURITY (role R_WEBLOG_SECURITY): xu ly su kien, chan IP; khong sua user =====
+-- (8) Xu ly su kien CRITICAL -> thanh cong
+
+PL/SQL procedure successfully completed.
+
+-- (9) Mo khoa tai khoan nguoi dung -> bi tu choi (chi ADMIN)
+UPDATE app_users SET status = 'ACTIVE' WHERE username = 'sv2025001'
+       *
+ERROR at line 1:
+ORA-01031: insufficient privileges
+
+
+-- (10) Xoa nhat ky -> bi tu choi
+DELETE FROM access_logs WHERE ROWNUM <= 1
+            *
+ERROR at line 1:
+ORA-01031: insufficient privileges
+
+
+
+===== U_ADMIN (role R_WEBLOG_ADMIN) =====
+-- (11) Mo khoa tai khoan -> thanh cong, co vet kiem toan
+
+1 row updated.
+
+
+Commit complete.
+
+
+OPERATION  RECORD_ID
+---------- ----------------------------------------------------------------------------------------------------
+NEW_VALUE									 CHANGED_BY
+-------------------------------------------------------------------------------- --------------------------------------------------
+UPDATE	   5
+{"username":"sv2025001","email":"sv2025001@sv.haui.edu.vn","			 U_ADMIN
+role":"USER","status
+
+
+-- (12) Ngay ca ADMIN cung khong sua duoc nhat ky (trigger bat bien)
+UPDATE access_logs SET status_code = 200 WHERE ROWNUM = 1
+       *
+ERROR at line 1:
+ORA-01031: insufficient privileges
+
+

@@ -1,0 +1,11 @@
+# Phuc hoi ve MOT THOI DIEM truoc khi xay ra su co (xoa nham, bi tan cong)
+# Sua moc thoi gian ben duoi roi chay: rman target / cmdfile=06_rman_pitr.rcv
+SHUTDOWN IMMEDIATE;
+STARTUP MOUNT;
+RUN {
+  SET UNTIL TIME "TO_DATE('31/10/2026 08:00:00','DD/MM/YYYY HH24:MI:SS')";
+  RESTORE DATABASE;
+  RECOVER DATABASE;
+}
+ALTER DATABASE OPEN RESETLOGS;
+ALTER PLUGGABLE DATABASE ALL OPEN;

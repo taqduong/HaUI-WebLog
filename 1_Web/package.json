@@ -1,0 +1,8 @@
+{
+  "name": "haui-weblog-demo",
+  "version": "1.0.0",
+  "description": "Ung dung web demo: moi request duoc ghi vao Oracle qua sp_log_access; dashboard doc view qua tai khoan chi-doc",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "oracledb": "^6.6.0" }
+}

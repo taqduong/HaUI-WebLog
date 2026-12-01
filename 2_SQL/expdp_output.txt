@@ -1,0 +1,53 @@
+
+Export: Release 21.0.0.0.0 - Production on Sat Nov 7 02:13:35 2026
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Connected to: Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Starting "WEBLOG"."SYS_EXPORT_SCHEMA_01":  weblog/********@localhost:1521/xepdb1 SCHEMAS=WEBLOG DIRECTORY=WEBLOG_BACKUP_DIR DUMPFILE=weblog_20261107_0213.dmp LOGFILE=weblog_20261107_0213.log REUSE_DUMPFILES=YES 
+Processing object type SCHEMA_EXPORT/TABLE/TABLE_DATA
+Processing object type SCHEMA_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+Processing object type SCHEMA_EXPORT/TABLE/INDEX/STATISTICS/FUNCTIONAL_INDEX/INDEX_STATISTICS
+Processing object type SCHEMA_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+Processing object type SCHEMA_EXPORT/STATISTICS/MARKER
+Processing object type SCHEMA_EXPORT/PRE_SCHEMA/PROCACT_SCHEMA
+Processing object type SCHEMA_EXPORT/TABLE/TABLE
+Processing object type SCHEMA_EXPORT/TABLE/GRANT/OWNER_GRANT/OBJECT_GRANT
+Processing object type SCHEMA_EXPORT/TABLE/COMMENT
+Processing object type SCHEMA_EXPORT/TABLE/IDENTITY_COLUMN
+Processing object type SCHEMA_EXPORT/FUNCTION/FUNCTION
+Processing object type SCHEMA_EXPORT/FUNCTION/GRANT/OWNER_GRANT/OBJECT_GRANT
+Processing object type SCHEMA_EXPORT/PROCEDURE/PROCEDURE
+Processing object type SCHEMA_EXPORT/PROCEDURE/GRANT/OWNER_GRANT/OBJECT_GRANT
+Processing object type SCHEMA_EXPORT/FUNCTION/ALTER_FUNCTION
+Processing object type SCHEMA_EXPORT/PROCEDURE/ALTER_PROCEDURE
+Processing object type SCHEMA_EXPORT/VIEW/VIEW
+Processing object type SCHEMA_EXPORT/VIEW/GRANT/OWNER_GRANT/OBJECT_GRANT
+Processing object type SCHEMA_EXPORT/TABLE/INDEX/INDEX
+Processing object type SCHEMA_EXPORT/TABLE/INDEX/FUNCTIONAL_INDEX/INDEX
+Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+Processing object type SCHEMA_EXPORT/TABLE/TRIGGER
+. . exported "WEBLOG"."ACADEMIC_PERIODS"                 8.085 KB       5 rows
+. . exported "WEBLOG"."ACCESS_LOGS":"P_BEFORE_2025"          0 KB       0 rows
+. . exported "WEBLOG"."ACCESS_LOGS":"SYS_P588"           111.5 KB     921 rows
+. . exported "WEBLOG"."ACCESS_LOGS":"SYS_P589"           363.0 KB    3116 rows
+. . exported "WEBLOG"."APPLICATIONS"                     8.484 KB       4 rows
+. . exported "WEBLOG"."APP_USERS"                        9.593 KB       7 rows
+. . exported "WEBLOG"."AUDIT_TRAIL"                      12.14 KB      15 rows
+. . exported "WEBLOG"."BACKUP_JOBS"                      9.304 KB       3 rows
+. . exported "WEBLOG"."BUSINESS_ACTIONS"                 7.843 KB      13 rows
+. . exported "WEBLOG"."DEPARTMENTS"                      6.554 KB       5 rows
+. . exported "WEBLOG"."IP_BLACKLIST"                     6.960 KB       2 rows
+. . exported "WEBLOG"."SECURITY_EVENTS"                  14.21 KB      48 rows
+Master table "WEBLOG"."SYS_EXPORT_SCHEMA_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for WEBLOG.SYS_EXPORT_SCHEMA_01 is:
+  /backup/haui_weblog/weblog_20261107_0213.dmp
+Job "WEBLOG"."SYS_EXPORT_SCHEMA_01" successfully completed at Sat Nov 7 02:14:32 2026 elapsed 0 00:00:54
+
+
+PL/SQL procedure successfully completed.
+
+Backup SUCCESS -> /backup/haui_weblog/weblog_20261107_0213.dmp (1.50 MB)
